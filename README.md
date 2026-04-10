@@ -97,8 +97,8 @@ The agent is designed with swappable AI providers. While it ships with Groq/Llam
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/binanceiq.git
-cd binanceiq
+git clone https://github.com/SahanaMathew/Binance_AI_Agent.git
+cd Binance_AI_Agent
 
 # Create virtual environment
 python -m venv .venv
