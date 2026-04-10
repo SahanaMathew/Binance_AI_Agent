@@ -1,0 +1,55 @@
+# BinanceIQ — AI Crypto Intelligence Agent
+
+## Project Overview
+BinanceIQ is an AI-powered conversational agent that provides real-time cryptocurrency market intelligence using Binance public API and Groq (Llama 3.3 70B) for reasoning.
+
+## Architecture
+```
+Web UI (FastAPI) / CLI (Rich) → Agent Core (Groq tool-use) → Tools (Binance API + Technical Analysis)
+```
+
+### Key Directories
+- `agent/` — Core agent logic
+  - `core.py` — Main agent orchestrator with Groq tool-use (OpenAI-compatible)
+  - `binance_client.py` — Binance public REST API wrapper (no auth needed)
+  - `analyzer.py` — Technical analysis engine (RSI, MACD, Bollinger, SMA/EMA, ATR, OBV)
+  - `tools.py` — Tool definitions for function-calling
+  - `prompts.py` — System prompts and persona
+  - `cli.py` — Rich terminal interface
+- `web/` — Web UI
+  - `app.py` — FastAPI server with /api/chat and /api/reset endpoints
+  - `static/index.html` — Single-file responsive chat UI (dark theme, mobile-ready)
+- `benchmarks/` — Performance evaluation scripts
+- `tests/` — Test suite
+- `main.py` — Entry point (web by default, --cli for terminal)
+
+## Tech Stack
+- Python 3.11+
+- groq (Llama 3.3 70B with function-calling, OpenAI-compatible)
+- requests (Binance public REST API)
+- pandas + ta (technical analysis)
+- FastAPI + uvicorn (web server)
+- rich (terminal UI)
+
+## Coding Conventions
+- Type hints on all function signatures
+- Docstrings on all public functions
+- Error handling: never crash on API failures, return graceful fallbacks
+- All Binance API calls go through `binance_client.py`, never direct HTTP elsewhere
+- All AI interactions go through `core.py`
+- Keep functions small and focused (<40 lines)
+- Use dataclasses or dicts for data transfer, not custom classes for simple data
+
+## Tool-Use Pattern
+The agent uses Groq's function-calling API (OpenAI-compatible):
+1. User sends natural language query
+2. Llama decides which tools to call (get_price, get_klines, technical_analysis, etc.)
+3. Tool results are fed back to Llama
+4. Llama synthesizes a human-readable response
+
+## Important Notes
+- Binance PUBLIC API only — no authentication, no trading, no account access
+- All market data is read-only and freely available
+- Never store or log API keys in code
+- GROQ_API_KEY must be in .env file, never hardcoded
+- The agent provides analysis, NOT financial advice — always include disclaimers

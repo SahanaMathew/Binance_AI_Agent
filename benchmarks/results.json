@@ -1,0 +1,68 @@
+{
+  "accuracy": {
+    "score": 10000,
+    "passed": 20,
+    "total": 20
+  },
+  "analysis_quality": {
+    "score": 10000,
+    "passed": 15,
+    "total": 15
+  },
+  "speed": {
+    "score": 10000,
+    "avg_time_seconds": 0.41,
+    "times": [
+      0.23,
+      0.81,
+      0.26,
+      0.51,
+      0.25
+    ]
+  },
+  "tool_efficiency": {
+    "score": 10000,
+    "passed": 9,
+    "total": 9
+  },
+  "ai_quality": {
+    "score": 0,
+    "passed": 0,
+    "total": 5,
+    "avg_coverage": 0.0,
+    "details": [
+      {
+        "query": "What is the current price of BTC?",
+        "ratio": 0,
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kjf64mszfp6b955632erscep` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98489, Requested 5525. Please try again in 57m48.096s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      {
+        "query": "Run technical analysis on ETH",
+        "ratio": 0,
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kjf64mszfp6b955632erscep` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98489, Requested 5522. Please try again in 57m45.504s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      {
+        "query": "Compare BTC and ETH",
+        "ratio": 0,
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kjf64mszfp6b955632erscep` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98489, Requested 5521. Please try again in 57m44.64s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      {
+        "query": "Is DOGE a good buy right now?",
+        "ratio": 0,
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kjf64mszfp6b955632erscep` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98489, Requested 5526. Please try again in 57m48.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      },
+      {
+        "query": "What happened to SOL in the last 24 hours and should I be worried?",
+        "ratio": 0,
+        "error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kjf64mszfp6b955632erscep` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 98489, Requested 5533. Please try again in 57m55.008s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+      }
+    ]
+  },
+  "relevance": {
+    "score": 10000,
+    "passed": 5,
+    "total": 5
+  },
+  "final_score": 8000,
+  "formula": "Final = (Accuracy x 30%) + (Analysis Quality x 25%) + (Relevance x 20%) + (Speed x 15%) + (Tool Efficiency x 10%)"
+}
